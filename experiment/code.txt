@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Ticket Booking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jomhuria&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font-family: "Jomhuria", Georgia, serif;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #f5b700;
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 402px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding-top: 56px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 36px;
+    }
+
+    .login-fields {
+      margin-top: 105px;
+      padding: 10px;
+      background: #eee;
+    }
+
+    .login-field {
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      gap: 12px;
+    }
+
+    .login-field label {
+      width: 95px;
+      flex-shrink: 0;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .login-field input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      border-bottom: 1px solid #b5b5b5;
+      border-radius: 0;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      padding: 4px;
+    }
+
+    .login-button {
+      display: block;
+      width: 184px;
+      height: 42px;
+      margin: 73px auto 0;
+      color: #fff;
+      background: #1877f2;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .demo-note {
+      margin: 16px 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #666;
+    }
+
+    .home-screen {
+      padding-top: 116px;
+    }
+
+    .search-panel {
+      min-height: 293px;
+      padding: 25px 10px 30px;
+      background: #2563eb;
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 35px;
+    }
+
+    .search-field label {
+      width: 125px;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .search-field input,
+    .search-field select {
+      width: 100%;
+      min-width: 0;
+      height: 29px;
+      padding: 3px 6px;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      color: #111;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .search-button {
+      display: block;
+      width: 257px;
+      max-width: 100%;
+      height: 54px;
+      margin: 12px auto 0;
+      background: #d9d9d9;
+      color: #222;
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .search-button:disabled {
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    .result {
+      margin: 24px 16px;
+      padding: 16px;
+      border: 1px solid #ddd;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .result h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .result p {
+      margin: 6px 0;
+    }
+
+    .back-button {
+      display: block;
+      margin: 24px auto;
+      background: transparent;
+      color: #2563eb;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- Login screen -->
+    <section
+      id="login-screen"
+      class="screen"
+      aria-labelledby="login-title"
+    >
+      <h1 id="login-title">Bus Ticket Booking</h1>
+
+      <form id="login-form">
+        <div class="login-fields">
+          <div class="login-field">
+            <label for="username">user name</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="login-field">
+            <label for="password">password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+        </div>
+
+        <button class="login-button" type="submit">LOGIN</button>
+        <p class="demo-note">
+          Demo: enter any username and password to continue.
+          Do not use a real password.
+        </p>
+      </form>
+    </section>
+
+    <!-- Home screen -->
+    <section
+      id="home-screen"
+      class="screen home-screen"
+      aria-label="Search for a bus"
+      hidden
+    >
+      <form id="search-form" class="search-panel">
+        <div class="search-field">
+          <label for="from">From:</label>
+          <input id="from" name="from" type="text" required />
+        </div>
+
+        <div class="search-field">
+          <label for="to">To:</label>
+          <input id="to" name="to" type="text" required />
+        </div>
+
+        <div class="search-field">
+          <label for="journey-date">Journey Date:</label>
+          <input
+            id="journey-date"
+            name="journeyDate"
+            type="date"
+            required
+          />
+        </div>
+
+        <div class="search-field">
+          <label for="passengers">Passengers:</label>
+          <select id="passengers" name="passengers">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+
+        <button
+          id="search-button"
+          class="search-button"
+          type="submit"
+          disabled
+        >
+          SEARCH BUS
+        </button>
+      </form>
+
+      <div
+        id="search-result"
+        class="result"
+        role="status"
+        hidden
+      ></div>
+
+      <button id="back-button" class="back-button" type="button">
+        Back to login
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const loginScreen = document.getElementById("login-screen");
+    const homeScreen = document.getElementById("home-screen");
+    const loginForm = document.getElementById("login-form");
+    const searchForm = document.getElementById("search-form");
+    const searchButton = document.getElementById("search-button");
+    const searchResult = document.getElementById("search-result");
+    const fromInput = document.getElementById("from");
+    const toInput = document.getElementById("to");
+    const dateInput = document.getElementById("journey-date");
+
+    // Use the local date rather than UTC for the earliest journey date.
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    dateInput.min = `${year}-${month}-${day}`;
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!loginForm.reportValidity()) return;
+
+      // Demo navigation only. No credentials are sent or stored.
+      loginForm.reset();
+      loginScreen.hidden = true;
+      homeScreen.hidden = false;
+      fromInput.focus();
+    });
+
+    function validateRoute() {
+      const from = fromInput.value.trim().toLowerCase();
+      const to = toInput.value.trim().toLowerCase();
+
+      fromInput.setCustomValidity(
+        from ? "" : "Enter a departure location."
+      );
+
+      toInput.setCustomValidity(
+        !to
+          ? "Enter a destination."
+          : from === to
+            ? "Choose a destination different from your departure."
+            : ""
+      );
+
+      searchButton.disabled = !searchForm.checkValidity();
+    }
+
+    searchForm.addEventListener("input", () => {
+      validateRoute();
+      searchResult.hidden = true;
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      validateRoute();
+
+      if (!searchForm.reportValidity()) return;
+
+      const data = new FormData(searchForm);
+      const heading = document.createElement("h2");
+      heading.textContent = "Search summary";
+
+      const details = [
+        `${data.get("from").trim()} → ${data.get("to").trim()}`,
+        `Journey date: ${data.get("journeyDate")}`,
+        `Passengers: ${data.get("passengers")}`,
+        "Demo only — connect a booking API to show live buses and prices."
+      ];
+
+      const paragraphs = details.map((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        return paragraph;
+      });
+
+      searchResult.replaceChildren(heading, ...paragraphs);
+      searchResult.hidden = false;
+    });
+
+    document.getElementById("back-button").addEventListener("click", () => {
+      homeScreen.hidden = true;
+      loginScreen.hidden = false;
+      searchForm.reset();
+      searchResult.hidden = true;
+      searchButton.disabled = true;
+      document.getElementById("username").focus();
+    });
+  </script>
+</body>
+</html>
